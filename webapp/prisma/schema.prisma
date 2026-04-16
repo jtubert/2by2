@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  username      String    @unique
+  fullName      String
+  password      String
+  bio           String    @default("")
+  avatarUrl     String    @default("")
+  createdAt     DateTime  @default(now())
+
+  photosStarted Photo[]   @relation("PhotoUser")
+  photosCompleted Photo[] @relation("PhotoUserFull")
+  comments      Comment[]
+  likes         Like[]
+  following     Follow[]  @relation("Follower")
+  followers     Follow[]  @relation("Following")
+  notifications Notification[] @relation("NotificationOwner")
+  notificationsSent Notification[] @relation("NotificationSender")
+}
+
+model Photo {
+  id             String    @id @default(cuid())
+  state          String    @default("half") // "half", "in-use", "full"
+  imageHalfUrl   String    @default("")
+  imageFullUrl   String    @default("")
+  filter         String    @default("")
+  featured       Boolean   @default(false)
+  locationHalfLat  Float?
+  locationHalfLng  Float?
+  locationHalfStr  String  @default("")
+  locationFullLat  Float?
+  locationFullLng  Float?
+  locationFullStr  String  @default("")
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  userId         String
+  user           User      @relation("PhotoUser", fields: [userId], references: [id])
+  userFullId     String?
+  userFull       User?     @relation("PhotoUserFull", fields: [userFullId], references: [id])
+
+  comments       Comment[]
+  likes          Like[]
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  text      String
+  createdAt DateTime @default(now())
+
+  photoId   String
+  photo     Photo    @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Like {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  photoId   String
+  photo     Photo    @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([photoId, userId])
+}
+
+model Follow {
+  id           String   @id @default(cuid())
+  createdAt    DateTime @default(now())
+
+  followerId   String
+  follower     User     @relation("Follower", fields: [followerId], references: [id])
+  followingId  String
+  following    User     @relation("Following", fields: [followingId], references: [id])
+
+  @@unique([followerId, followingId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  type      String   // "like", "comment", "follow", "complete"
+  content   String
+  photoId   String?
+  createdAt DateTime @default(now())
+
+  userId    String
+  user      User     @relation("NotificationOwner", fields: [userId], references: [id])
+  byUserId  String
+  byUser    User     @relation("NotificationSender", fields: [byUserId], references: [id])
+}
