@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2by2 - Collaborative Photo App</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="screen">
+    <div class="login-container">
+      <div class="login-hero">
+        <h1 class="login-title">2by2</h1>
+        <p class="login-subtitle">Collaborative Photo Sharing</p>
+      </div>
+      <div class="login-buttons">
+        <button id="btn-facebook-login" class="btn-login btn-facebook">
+          <span class="btn-icon">f</span>
+          Log in with Facebook
+        </button>
+        <button id="btn-twitter-login" class="btn-login btn-twitter">
+          <span class="btn-icon">𝕏</span>
+          Log in with Twitter
+        </button>
+      </div>
+      <p class="login-terms">By signing up, you agree to our <a href="#" id="terms-link">Terms of Service</a></p>
+    </div>
+  </div>
+
+  <!-- Main App Screen -->
+  <div id="main-screen" class="screen hidden">
+    <!-- Top Navigation Bar -->
+    <header class="nav-bar">
+      <button id="btn-back" class="nav-btn hidden">&larr;</button>
+      <h2 id="nav-title" class="nav-title">2by2</h2>
+      <button id="btn-notification-badge" class="nav-btn nav-right hidden">
+        <span class="notification-count">0</span>
+      </button>
+    </header>
+
+    <!-- Page Containers -->
+    <div id="pages-container" class="pages-container">
+
+      <!-- Tab: Popular -->
+      <div id="page-popular" class="page active" data-tab="popular">
+        <div class="feed-controls">
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-view="grid" data-feed="popular">Grid</button>
+            <button class="toggle-btn" data-view="feed" data-feed="popular">Feed</button>
+          </div>
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-mode="double" data-feed="popular">Double</button>
+            <button class="toggle-btn" data-mode="single" data-feed="popular">Single</button>
+          </div>
+        </div>
+        <div id="feed-popular" class="feed-grid"></div>
+      </div>
+
+      <!-- Tab: Public -->
+      <div id="page-public" class="page" data-tab="public">
+        <div class="feed-controls">
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-view="grid" data-feed="public">Grid</button>
+            <button class="toggle-btn" data-view="feed" data-feed="public">Feed</button>
+          </div>
+        </div>
+        <div id="feed-public" class="feed-grid"></div>
+      </div>
+
+      <!-- Tab: Friends -->
+      <div id="page-friends" class="page" data-tab="friends">
+        <div class="feed-controls">
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-view="grid" data-feed="friends">Grid</button>
+            <button class="toggle-btn" data-view="feed" data-feed="friends">Feed</button>
+          </div>
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-mode="double" data-feed="friends">Double</button>
+            <button class="toggle-btn" data-mode="single" data-feed="friends">Single</button>
+          </div>
+        </div>
+        <div id="feed-friends" class="feed-grid"></div>
+      </div>
+
+      <!-- Tab: Profile -->
+      <div id="page-profile" class="page" data-tab="profile">
+        <div class="profile-header">
+          <div class="profile-avatar-wrapper">
+            <img id="profile-avatar" class="profile-avatar" src="" alt="Avatar">
+          </div>
+          <h3 id="profile-username" class="profile-username"></h3>
+          <p id="profile-bio" class="profile-bio"></p>
+          <div class="profile-stats">
+            <div class="stat"><span id="stat-photos" class="stat-number">0</span><span class="stat-label">Photos</span></div>
+            <div class="stat"><span id="stat-followers" class="stat-number">0</span><span class="stat-label">Followers</span></div>
+            <div class="stat"><span id="stat-following" class="stat-number">0</span><span class="stat-label">Following</span></div>
+          </div>
+          <div class="profile-actions">
+            <button id="btn-edit-profile" class="btn-action btn-green">Edit Profile</button>
+            <button id="btn-logout" class="btn-action btn-red">Log Out</button>
+          </div>
+        </div>
+        <div class="feed-controls">
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-view="grid" data-feed="profile">Grid</button>
+            <button class="toggle-btn" data-view="feed" data-feed="profile">Feed</button>
+          </div>
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-mode="double" data-feed="profile">Double</button>
+            <button class="toggle-btn" data-mode="single" data-feed="profile">Single</button>
+          </div>
+        </div>
+        <div id="feed-profile" class="feed-grid"></div>
+      </div>
+
+      <!-- Tab: Notifications -->
+      <div id="page-notifications" class="page" data-tab="notifications">
+        <div id="notifications-list" class="notifications-list"></div>
+      </div>
+
+      <!-- Sub-page: Photo Detail (PDP) -->
+      <div id="page-pdp" class="page" data-tab="pdp">
+        <div class="pdp-container">
+          <div class="pdp-photo-section">
+            <div class="feed-card pdp-card">
+              <div class="card-header">
+                <div class="user-info" id="pdp-user1-info">
+                  <img class="avatar-small" id="pdp-user1-avatar" src="" alt="">
+                  <button class="username-link" id="pdp-user1-name"></button>
+                </div>
+                <span class="ampersand" id="pdp-ampersand">&amp;</span>
+                <div class="user-info" id="pdp-user2-info">
+                  <img class="avatar-small" id="pdp-user2-avatar" src="" alt="">
+                  <button class="username-link" id="pdp-user2-name"></button>
+                </div>
+              </div>
+              <div class="card-image-container">
+                <img id="pdp-image" class="card-image" src="" alt="Photo">
+                <div id="pdp-map" class="card-map hidden"></div>
+              </div>
+              <div class="card-footer">
+                <button class="footer-btn" id="pdp-like-btn">
+                  <span class="icon icon-like"></span>
+                  <span id="pdp-like-count">0</span>
+                </button>
+                <button class="footer-btn" id="pdp-comment-btn">
+                  <span class="icon icon-comment"></span>
+                  <span id="pdp-comment-count">0</span>
+                </button>
+                <button class="footer-btn" id="pdp-map-btn">
+                  <span class="icon icon-map"></span>
+                </button>
+                <button class="footer-btn" id="pdp-share-btn">
+                  <span class="icon icon-share"></span>
+                  Share
+                </button>
+                <button class="footer-btn" id="pdp-action-btn">
+                  <span class="icon icon-flag"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="pdp-likers" id="pdp-likers"></div>
+          <div class="pdp-comments" id="pdp-comments"></div>
+          <div class="pdp-add-comment">
+            <input type="text" id="pdp-comment-input" class="comment-input" placeholder="Add a comment...">
+            <button id="pdp-send-comment" class="btn-send">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-page: User Profile -->
+      <div id="page-user-profile" class="page" data-tab="user-profile">
+        <div class="profile-header">
+          <div class="profile-avatar-wrapper">
+            <img id="user-profile-avatar" class="profile-avatar" src="" alt="Avatar">
+          </div>
+          <h3 id="user-profile-username" class="profile-username"></h3>
+          <p id="user-profile-bio" class="profile-bio"></p>
+          <div class="profile-stats">
+            <div class="stat"><span id="user-stat-photos" class="stat-number">0</span><span class="stat-label">Photos</span></div>
+            <div class="stat"><span id="user-stat-followers" class="stat-number">0</span><span class="stat-label">Followers</span></div>
+            <div class="stat"><span id="user-stat-following" class="stat-number">0</span><span class="stat-label">Following</span></div>
+          </div>
+          <div class="profile-actions">
+            <button id="btn-follow-user" class="btn-action btn-green">Follow</button>
+          </div>
+        </div>
+        <div id="feed-user-profile" class="feed-grid"></div>
+      </div>
+
+      <!-- Sub-page: Edit Profile -->
+      <div id="page-edit-profile" class="page" data-tab="edit-profile">
+        <div class="edit-profile-container">
+          <div class="edit-profile-header">
+            <img id="edit-profile-avatar" class="profile-avatar" src="" alt="Avatar">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" id="edit-name" class="form-input" readonly>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" id="edit-email" class="form-input" readonly>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" id="edit-username" class="form-input" maxlength="30">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bio</label>
+            <textarea id="edit-bio" class="form-textarea" maxlength="100" placeholder="Tell us about yourself..."></textarea>
+            <span class="char-count"><span id="bio-char-count">0</span>/100</span>
+          </div>
+          <button id="btn-save-profile" class="btn-action btn-green btn-full">Save Profile</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Camera/Upload Modal -->
+    <div id="camera-modal" class="modal hidden">
+      <div class="modal-content camera-modal-content">
+        <div class="camera-top-bar">
+          <button id="camera-close" class="camera-btn">&times;</button>
+          <button id="camera-selfie" class="camera-btn">&#x1F504;</button>
+        </div>
+        <div class="camera-preview-area">
+          <video id="camera-video" class="camera-video hidden" autoplay playsinline></video>
+          <canvas id="camera-canvas" class="hidden"></canvas>
+          <img id="camera-preview" class="camera-preview-img hidden" alt="Preview">
+          <div id="camera-placeholder" class="camera-placeholder">
+            <p>Camera access or photo upload</p>
+          </div>
+        </div>
+        <div id="blend-mode-picker" class="blend-mode-picker hidden">
+          <label class="blend-label">Blend Mode:</label>
+          <select id="blend-mode-select" class="blend-select">
+            <option value="lighten">Lighten</option>
+            <option value="darken">Darken</option>
+            <option value="color-dodge">Color Dodge</option>
+            <option value="color-burn">Color Burn</option>
+            <option value="soft-light">Soft Light</option>
+            <option value="hard-light">Hard Light</option>
+            <option value="multiply">Multiply</option>
+            <option value="screen">Screen</option>
+            <option value="overlay">Overlay</option>
+          </select>
+        </div>
+        <div class="camera-bottom-bar">
+          <button id="camera-library" class="camera-action-btn">
+            <span class="icon-library">&#128247;</span>
+            <span>Library</span>
+          </button>
+          <button id="camera-shutter" class="camera-shutter-btn"></button>
+          <button id="camera-upload" class="camera-action-btn hidden">
+            <span class="icon-upload">&#8679;</span>
+            <span>Upload</span>
+          </button>
+        </div>
+        <div id="upload-progress" class="upload-progress hidden">
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <p class="progress-text">Uploading...</p>
+        </div>
+        <input type="file" id="file-input" accept="image/*" class="hidden">
+        <input type="file" id="file-input-complete" accept="image/*" class="hidden">
+      </div>
+    </div>
+
+    <!-- Tab Bar -->
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-tab="popular">
+        <span class="tab-icon">&#9733;</span>
+        <span class="tab-label">Popular</span>
+      </button>
+      <button class="tab-btn" data-tab="public">
+        <span class="tab-icon">&#127760;</span>
+        <span class="tab-label">Public</span>
+      </button>
+      <button id="btn-camera" class="tab-btn tab-camera">
+        <span class="camera-icon">&#128247;</span>
+      </button>
+      <button class="tab-btn" data-tab="friends">
+        <span class="tab-icon">&#128101;</span>
+        <span class="tab-label">Friends</span>
+      </button>
+      <button class="tab-btn" data-tab="profile">
+        <span class="tab-icon">&#128100;</span>
+        <span class="tab-label">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast / Alert -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app-core.js"></script>
+  <script src="js/app-feed.js"></script>
+  <script src="js/app-pdp.js"></script>
+  <script src="js/app-camera.js"></script>
+  <script src="js/app-profile.js"></script>
+  <script src="js/app-init.js"></script>
+</body>
+</html>
